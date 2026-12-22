@@ -14,6 +14,7 @@ bag.jpg       / @_marcinkempa_    / https://unsplash.com/photos/cjUxiJoVzc0
 worn.jpg      / @_marcinkempa_    / https://unsplash.com/photos/cjUxiJoVzc0
 
 boots-grey.jpg is boots.jpg with the olive studio backdrop colour-graded to grey. The boots are unchanged.
-workshop.jpg and care.jpg are not used on the page.
+worn-light.webp is worn.jpg with the black background cut away and the shoes lightened. The shoes are unchanged.
+workshop.jpg is shown on phones only. care.jpg is not used on the page.
 
 Fonts: Barlow, Barlow Semi Condensed (SIL Open Font License, via Google Fonts)

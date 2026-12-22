@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Last &amp; Sole, shoe and boot repairs (fictional demo)</title>
 <meta name="description" content="Demo website for a fictional shoe repair workshop: point at a part of the boot for the repair, the time it takes and a sample price. Not a real business.">
 <meta name="robots" content="noindex">
@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#prices">Skip to the price table</a>
@@ -20,6 +21,13 @@
 </header>
 
 <main>
+  <div class="work" id="work" data-kind="Boots">
+  <fieldset class="kind" id="kind">
+    <legend class="sr">What are you bringing in?</legend>
+    <label><input class="sr" type="radio" name="kind" value="Boots" checked>Boots</label>
+    <label><input class="sr" type="radio" name="kind" value="Shoes">Shoes</label>
+    <label><input class="sr" type="radio" name="kind" value="Trainers">Trainers</label>
+  </fieldset>
   <div class="stage">
     <div class="rig">
       <div class="head">
@@ -28,21 +36,22 @@
       </div>
       <div class="boot" id="boot">
         <img src="img/boots-grey.jpg" alt="A pair of tan leather brogue boots seen from the side" width="1100" height="857" fetchpriority="high">
+        <p class="slide" id="slide">Slide a finger over the boot for the repair, the time and the price.</p>
         <svg viewBox="0 0 1100 857" aria-hidden="true"><circle data-k="tabs" cx="256" cy="262" r="8"/><circle data-k="clean" cx="310" cy="470" r="8"/><circle data-k="colour" cx="232" cy="585" r="8"/><circle data-k="heel" cx="255" cy="722" r="8"/><circle data-k="lining" cx="462" cy="291" r="8"/><circle data-k="laces" cx="628" cy="506" r="8"/><circle data-k="seams" cx="652" cy="640" r="8"/><circle data-k="toe" cx="790" cy="686" r="8"/><circle data-k="welt" cx="822" cy="735" r="8"/><circle data-k="sole" cx="600" cy="775" r="8"/></svg>
       </div>
       <svg class="leads" viewBox="0 0 1360 620" aria-hidden="true"><path data-k="tabs" d="M196 290H232L480 187"/><path data-k="clean" d="M196 375H232L520 339"/><path data-k="colour" d="M196 460H232L463 424"/><path data-k="heel" d="M196 545H232L479 525"/><path data-k="lining" d="M1128 110H1090L632 208"/><path data-k="laces" d="M1128 200H1090L754 366"/><path data-k="seams" d="M1128 290H1090L771 464"/><path data-k="toe" d="M1128 380H1090L873 498"/><path data-k="welt" d="M1128 470H1090L896 534"/><path data-k="sole" d="M1128 560H1090L733 564"/></svg>
       <fieldset class="parts" id="parts">
         <legend class="sr">Part of the shoe</legend>
-          <label class="l" style="--y:46.77%"><input class="sr" type="radio" name="part" value="tabs" data-x="256" data-y="262"><b>Pull tabs</b> <span>from $15</span></label>
-          <label class="l" style="--y:60.48%"><input class="sr" type="radio" name="part" value="clean" data-x="310" data-y="470"><b>Cleaning</b> <span>from $30</span></label>
+          <label class="l" style="--y:46.77%"><input class="sr" type="radio" name="part" value="tabs" data-m="262,246" data-x="256" data-y="262"><b>Pull tabs</b> <span>from $15</span></label>
+          <label class="l" style="--y:60.48%"><input class="sr" type="radio" name="part" value="clean" data-m="334,462" data-x="310" data-y="470"><b>Cleaning</b> <span>from $30</span></label>
           <label class="l" style="--y:74.19%"><input class="sr" type="radio" name="part" value="colour" data-x="232" data-y="585"><b>Colour</b> <span>from $60</span></label>
           <label class="l" style="--y:87.90%"><input class="sr" type="radio" name="part" value="heel" data-x="255" data-y="722" checked><b>Heel</b> <span>from $35</span></label>
-          <label class="r" style="--y:17.74%"><input class="sr" type="radio" name="part" value="lining" data-x="462" data-y="291"><b>Lining</b> <span>from $30</span></label>
-          <label class="r" style="--y:32.26%"><input class="sr" type="radio" name="part" value="laces" data-x="628" data-y="506"><b>Eyelets and laces</b> <span>from $15</span></label>
-          <label class="r" style="--y:46.77%"><input class="sr" type="radio" name="part" value="seams" data-x="652" data-y="640"><b>Seams</b> <span>from $25</span></label>
-          <label class="r" style="--y:61.29%"><input class="sr" type="radio" name="part" value="toe" data-x="790" data-y="686"><b>Toe</b> <span>from $25</span></label>
-          <label class="r" style="--y:75.81%"><input class="sr" type="radio" name="part" value="welt" data-x="822" data-y="735"><b>Welt</b> <span>from $45</span></label>
-          <label class="r" style="--y:90.32%"><input class="sr" type="radio" name="part" value="sole" data-x="600" data-y="775"><b>Sole</b> <span>from $120</span></label>
+          <label class="r" style="--y:17.74%"><input class="sr" type="radio" name="part" value="lining" data-m="418,276" data-x="462" data-y="291"><b>Lining</b> <span>from $30</span></label>
+          <label class="r" style="--y:32.26%"><input class="sr" type="radio" name="part" value="laces" data-m="500,428" data-x="628" data-y="506"><b>Eyelets and laces</b> <span>from $15</span></label>
+          <label class="r" style="--y:46.77%"><input class="sr" type="radio" name="part" value="seams" data-m="622,646" data-x="652" data-y="640"><b>Seams</b> <span>from $25</span></label>
+          <label class="r" style="--y:61.29%"><input class="sr" type="radio" name="part" value="toe" data-m="772,668" data-x="790" data-y="686"><b>Toe</b> <span>from $25</span></label>
+          <label class="r" style="--y:75.81%"><input class="sr" type="radio" name="part" value="welt" data-m="440,729" data-x="822" data-y="735"><b>Welt</b> <span>from $45</span></label>
+          <label class="r" style="--y:90.32%"><input class="sr" type="radio" name="part" value="sole" data-m="640,772" data-x="600" data-y="775"><b>Sole</b> <span>from $120</span></label>
       </fieldset>
     </div>
     <div class="quote" id="quote" aria-live="polite">
@@ -72,6 +81,7 @@
     </table>
     <p class="lead">Days are working days, Tuesday to Saturday.</p>
   </section>
+  </div>
 
   <img class="bleed" src="img/hero.jpg" alt="Hands trimming a new leather sole with a knife, the shoe upside down on a blue last" width="1400" height="2098" loading="lazy">
 
@@ -82,6 +92,7 @@
       <p>We look at them with you, write the work and the price on a ticket, and keep the shoes. You get a text when they are done. Payment is when you collect, by card or cash.</p>
       <p>If you need them for a certain day, say so when you hand them over. A heel can sometimes be done the next morning. A sole can’t, because the glue and the leather need their time.</p>
     </div>
+    <img class="bench" src="img/workshop.jpg" alt="A red and white brogue on a workbench between rolls of tape, a ruler and a sewing machine" width="1100" height="825" loading="lazy">
     <div>
       <h2>What we can’t repair</h2>
       <ul>
@@ -95,7 +106,7 @@
   </section>
 
   <section class="when">
-    <img src="img/worn.jpg" alt="Two brown leather shoes from above, dark and scuffed at the toes" width="1100" height="558" loading="lazy">
+    <img src="img/worn-light.webp" alt="Two brown leather shoes from above, dark and scuffed at the toes" width="920" height="538" loading="lazy">
     <div>
       <h2>When to bring them in</h2>
       <dl>
@@ -136,6 +147,6 @@
 <footer class="wrap">
   <p><strong>Last &amp; Sole is a concept demo, not a real business.</strong> The name, address, hours, services and prices are sample content. Photos are from <a href="https://unsplash.com">Unsplash</a>, credited in CREDITS.txt. Website by <a href="https://heipisinging.com/shop">heipisinging.com</a>.</p>
 </footer>
-<script src="repairs.js?v=2"></script>
+<script src="repairs.js?v=3"></script>
 </body>
 </html>
