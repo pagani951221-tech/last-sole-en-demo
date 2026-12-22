@@ -1,257 +1,141 @@
 <!DOCTYPE html>
-<html lang="en" class="pre">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Last &amp; Sole — Shoe repair &amp; leather care · Concept demo</title>
-<meta name="description" content="Concept demo website for a fictional shoe repair and leather care workshop. Not a real business.">
+<title>Last &amp; Sole, shoe and boot repairs (fictional demo)</title>
+<meta name="description" content="Demo website for a fictional shoe repair workshop: point at a part of the boot for the repair, the time it takes and a sample price. Not a real business.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#EDE4D6">
-<script>try{if(sessionStorage.getItem('ls-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
+<meta name="theme-color" content="#D2D5D6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Zilla+Slab:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero.jpg">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-<div class="intro" aria-hidden="true">
-  <div class="intro-in">
-    <svg class="intro-seam" viewBox="0 0 520 200" preserveAspectRatio="none">
-      <defs><mask id="sew"><rect class="sew-path" x="12" y="12" width="496" height="176" rx="26" pathLength="1" fill="none" stroke="#fff" stroke-width="10"/></mask></defs>
-      <rect x="12" y="12" width="496" height="176" rx="26" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round" mask="url(#sew)"/>
-    </svg>
-    <p class="intro-mark"><span>Last <i>&amp;</i> Sole</span></p>
-    <p class="intro-sub"><span>Shoe repair · Leather care · Concept demo</span></p>
-  </div>
-</div>
-<div class="progress" aria-hidden="true"><i></i></div>
-<div class="cursor hide" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"><span>View</span></i></div>
-
-<header class="nav">
-  <a class="brand" href="#top">Last <i>&amp;</i> Sole</a>
-  <nav aria-label="Main">
-    <a href="#anatomy">The resole</a>
-    <a href="#ledger">Services</a>
-    <a href="#visit">Visit</a>
-  </nav>
-  <a class="btn btn-sm mag" href="#estimate">Get an estimate</a>
+<a class="skip" href="#prices">Skip to the price table</a>
+<header>
+  <p class="brand">Last &amp; Sole <small>Fictional demo</small></p>
+  <nav aria-label="Main"><a href="#prices">Prices</a><a href="#dropping-off">Dropping off</a><a href="#bags">Bags</a><a href="#hours">Hours</a></nav>
 </header>
 
-<main id="top">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="tick-dot"></span>Concept demo · fictional workshop</p>
-      <h1 class="lines">
-        <span><span>Good shoes</span></span>
-        <span><span>deserve a</span></span>
-        <span><span><em>second</em> sole.</span></span>
-      </h1>
-      <div class="hero-foot">
-        <p class="lead reveal">A small bench for resoling, re-heeling, stitching and bringing tired leather back. Boots, dress shoes, sneakers and bags, done by hand.</p>
-        <div class="cta reveal">
-          <a class="btn mag" href="#estimate">Get a repair estimate</a>
-          <a class="link" href="#anatomy">How a resole works ↓</a>
-        </div>
+<main>
+  <div class="stage">
+    <div class="rig">
+      <div class="head">
+        <h1>Shoe and boot repairs</h1>
+        <p>Pick a part of the boot for the repair, the time and the price.</p>
       </div>
+      <div class="boot" id="boot">
+        <img src="img/boots-grey.jpg" alt="A pair of tan leather brogue boots seen from the side" width="1100" height="857" fetchpriority="high">
+        <svg viewBox="0 0 1100 857" aria-hidden="true"><circle data-k="tabs" cx="256" cy="262" r="8"/><circle data-k="clean" cx="310" cy="470" r="8"/><circle data-k="colour" cx="232" cy="585" r="8"/><circle data-k="heel" cx="255" cy="722" r="8"/><circle data-k="lining" cx="462" cy="291" r="8"/><circle data-k="laces" cx="628" cy="506" r="8"/><circle data-k="seams" cx="652" cy="640" r="8"/><circle data-k="toe" cx="790" cy="686" r="8"/><circle data-k="welt" cx="822" cy="735" r="8"/><circle data-k="sole" cx="600" cy="775" r="8"/></svg>
+      </div>
+      <svg class="leads" viewBox="0 0 1360 620" aria-hidden="true"><path data-k="tabs" d="M196 290H232L480 187"/><path data-k="clean" d="M196 375H232L520 339"/><path data-k="colour" d="M196 460H232L463 424"/><path data-k="heel" d="M196 545H232L479 525"/><path data-k="lining" d="M1128 110H1090L632 208"/><path data-k="laces" d="M1128 200H1090L754 366"/><path data-k="seams" d="M1128 290H1090L771 464"/><path data-k="toe" d="M1128 380H1090L873 498"/><path data-k="welt" d="M1128 470H1090L896 534"/><path data-k="sole" d="M1128 560H1090L733 564"/></svg>
+      <fieldset class="parts" id="parts">
+        <legend class="sr">Part of the shoe</legend>
+          <label class="l" style="--y:46.77%"><input class="sr" type="radio" name="part" value="tabs" data-x="256" data-y="262"><b>Pull tabs</b> <span>from $15</span></label>
+          <label class="l" style="--y:60.48%"><input class="sr" type="radio" name="part" value="clean" data-x="310" data-y="470"><b>Cleaning</b> <span>from $30</span></label>
+          <label class="l" style="--y:74.19%"><input class="sr" type="radio" name="part" value="colour" data-x="232" data-y="585"><b>Colour</b> <span>from $60</span></label>
+          <label class="l" style="--y:87.90%"><input class="sr" type="radio" name="part" value="heel" data-x="255" data-y="722" checked><b>Heel</b> <span>from $35</span></label>
+          <label class="r" style="--y:17.74%"><input class="sr" type="radio" name="part" value="lining" data-x="462" data-y="291"><b>Lining</b> <span>from $30</span></label>
+          <label class="r" style="--y:32.26%"><input class="sr" type="radio" name="part" value="laces" data-x="628" data-y="506"><b>Eyelets and laces</b> <span>from $15</span></label>
+          <label class="r" style="--y:46.77%"><input class="sr" type="radio" name="part" value="seams" data-x="652" data-y="640"><b>Seams</b> <span>from $25</span></label>
+          <label class="r" style="--y:61.29%"><input class="sr" type="radio" name="part" value="toe" data-x="790" data-y="686"><b>Toe</b> <span>from $25</span></label>
+          <label class="r" style="--y:75.81%"><input class="sr" type="radio" name="part" value="welt" data-x="822" data-y="735"><b>Welt</b> <span>from $45</span></label>
+          <label class="r" style="--y:90.32%"><input class="sr" type="radio" name="part" value="sole" data-x="600" data-y="775"><b>Sole</b> <span>from $120</span></label>
+      </fieldset>
     </div>
-    <figure class="hero-tag">
-      <button class="tag-img zoomable" data-full="img/hero.jpg" aria-label="Enlarge photo: hands trimming a leather sole on a shoe last">
-        <img src="img/hero.jpg" alt="" width="1400" height="2098" fetchpriority="high">
-      </button>
-      <figcaption class="ticket">
-        <span class="mono">Ticket 0001</span>
-        <span>Resole · leather · stitched to welt</span>
-        <span class="mono">sample</span>
-      </figcaption>
-    </figure>
-  </section>
-
-  <!-- RULER STRIP (moves with scroll) -->
-  <div class="ruler" aria-hidden="true">
-    <div class="ruler-track">
-      <span>Cut</span><b>/</b><span>Stitch</span><b>/</b><span>Glue</span><b>/</b><span>Press</span><b>/</b><span>Trim</span><b>/</b><span>Burnish</span><b>/</b><span>Polish</span><b>/</b><span>Cut</span><b>/</b><span>Stitch</span><b>/</b><span>Glue</span><b>/</b><span>Press</span>
+    <div class="quote" id="quote" aria-live="polite">
+      <div class="job"><h2 id="q-name">Heel</h2><p id="q-what"></p><p id="q-ready"></p></div>
+      <dl id="q-prices"></dl>
     </div>
   </div>
 
-  <!-- PINNED: anatomy of a resole -->
-  <section class="anatomy" id="anatomy" aria-label="Anatomy of a resole">
-    <div class="an-pin">
-      <div class="an-head">
-        <p class="eyebrow">Anatomy of a resole</p>
-        <p class="an-count mono" aria-hidden="true"><span id="an-n">01</span> / 04</p>
-        <div class="an-bar" aria-hidden="true"><i></i></div>
-      </div>
+  <section id="prices" class="wrap prices">
+    <h2>Price table</h2>
+    <p class="lead">Sample prices for this demo, for a pair. We give you the exact price at the counter once we have looked at them, and nothing is started until you say yes.</p>
+    <table>
+      <thead><tr><td></td><th scope="col">Boots</th><th scope="col">Shoes</th><th scope="col">Trainers</th></tr></thead>
+      <tbody>
+        <tr id="job-sole"><th scope="row"><b>Sole</b><span>Old sole cut off, fresh cork underneath, new leather or rubber sole stitched on. Trainers only if the sole is stitched, not moulded.</span></th><td data-h="Boots" data-max="12"><b>$120 to 170</b> <span>10 to 12 days</span></td><td data-h="Shoes" data-max="10"><b>$95 to 140</b> <span>8 to 10 days</span></td><td data-h="Trainers" data-max="14"><b>$90 to 130</b> <span>10 to 14 days</span></td></tr>
+        <tr id="job-heel"><th scope="row"><b>Heel</b><span>Worn layers taken off, new leather stacked up and a hard rubber piece on the bottom.</span></th><td data-h="Boots" data-max="4"><b>$35 to 55</b> <span>3 to 4 days</span></td><td data-h="Shoes" data-max="3"><b>$30 to 45</b> <span>2 to 3 days</span></td><td data-h="Trainers" class="no">not offered</td></tr>
+        <tr id="job-welt"><th scope="row"><b>Welt</b><span>The strip that holds the upper to the sole. We replace the torn length and stitch it back by hand.</span></th><td data-h="Boots" data-max="10"><b>$45 to 80</b> <span>8 to 10 days</span></td><td data-h="Shoes" data-max="10"><b>$45 to 75</b> <span>8 to 10 days</span></td><td data-h="Trainers" class="no">not offered</td></tr>
+        <tr id="job-toe"><th scope="row"><b>Toe</b><span>Scuffs filled and blended. A flat metal tip can go under the toe if that is where you wear through.</span></th><td data-h="Boots" data-max="4"><b>$25 to 40</b> <span>3 to 4 days</span></td><td data-h="Shoes" data-max="3"><b>$20 to 35</b> <span>2 to 3 days</span></td><td data-h="Trainers" data-max="4"><b>$20 to 35</b> <span>3 to 4 days</span></td></tr>
+        <tr id="job-seams"><th scope="row"><b>Seams</b><span>Split seams sewn closed in matching thread, by hand where the machine cannot reach.</span></th><td data-h="Boots" data-max="5"><b>$25 to 60</b> <span>3 to 5 days</span></td><td data-h="Shoes" data-max="5"><b>$20 to 50</b> <span>3 to 5 days</span></td><td data-h="Trainers" data-max="4"><b>$20 to 40</b> <span>3 to 4 days</span></td></tr>
+        <tr id="job-laces"><th scope="row"><b>Eyelets and laces</b><span>New eyelets punched in, and laces cut to length from the reel.</span></th><td data-h="Boots" data-max="3"><b>$15 to 30</b> <span>2 to 3 days</span></td><td data-h="Shoes" data-max="3"><b>$15 to 25</b> <span>2 to 3 days</span></td><td data-h="Trainers" data-max="3"><b>$12 to 25</b> <span>2 to 3 days</span></td></tr>
+        <tr id="job-lining"><th scope="row"><b>Lining</b><span>A leather patch inside the heel, where linings go first.</span></th><td data-h="Boots" data-max="6"><b>$30 to 50</b> <span>4 to 6 days</span></td><td data-h="Shoes" data-max="6"><b>$25 to 45</b> <span>4 to 6 days</span></td><td data-h="Trainers" data-max="6"><b>$25 to 40</b> <span>4 to 6 days</span></td></tr>
+        <tr id="job-tabs"><th scope="row"><b>Pull tabs</b><span>Sewn back on, or a new pair cut from the closest leather we have.</span></th><td data-h="Boots" data-max="3"><b>$15 to 25</b> <span>2 to 3 days</span></td><td data-h="Shoes" class="no">not offered</td><td data-h="Trainers" data-max="3"><b>$15 to 25</b> <span>2 to 3 days</span></td></tr>
+        <tr id="job-clean"><th scope="row"><b>Cleaning</b><span>Salt, mud and old polish off, then conditioner and a brush. Trainers get the soles and laces done too.</span></th><td data-h="Boots" data-max="3"><b>$30 to 45</b> <span>2 to 3 days</span></td><td data-h="Shoes" data-max="2"><b>$25 to 35</b> <span>2 days</span></td><td data-h="Trainers" data-max="3"><b>$30 to 40</b> <span>2 to 3 days</span></td></tr>
+        <tr id="job-colour"><th scope="row"><b>Colour</b><span>Faded or scraped leather dyed by hand in thin coats and sealed.</span></th><td data-h="Boots" data-max="7"><b>$60 to 90</b> <span>5 to 7 days</span></td><td data-h="Shoes" data-max="7"><b>$55 to 80</b> <span>5 to 7 days</span></td><td data-h="Trainers" data-max="6"><b>$45 to 70</b> <span>4 to 6 days</span></td></tr>
+        <tr id="job-zip"><th scope="row"><b>Zip</b><span>Old zip unpicked and a metal one sewn in.</span></th><td data-h="Boots" data-max="6"><b>$35 to 60</b> <span>4 to 6 days</span></td><td data-h="Shoes" class="no">not offered</td><td data-h="Trainers" class="no">not offered</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Days are working days, Tuesday to Saturday.</p>
+  </section>
 
-      <div class="an-steps">
-        <article class="step on"><b class="mono">01 · Worn through</b><h2>Thin sole, good upper.</h2><p>The sole is worn thin and the heel is down to the nails, but the leather on top still has years left in it. Worth saving.</p></article>
-        <article class="step"><b class="mono">02 · Taken apart</b><h2>Layer by layer.</h2><p>We cut the old stitches and lift off the sole, midsole and heel. The welt stays, so the upper is never cut.</p></article>
-        <article class="step"><b class="mono">03 · Rebuilt</b><h2>New leather, old shape.</h2><p>Fresh cork fill, a new midsole, a sole stitched back to the welt and a heel built up from stacked lifts.</p></article>
-        <article class="step"><b class="mono">04 · Back together</b><h2>Back on your feet.</h2><p>Edges inked and burnished, the whole shoe cleaned and fed. About 8–12 working days, depending on the shoe.</p></article>
-      </div>
+  <img class="bleed" src="img/hero.jpg" alt="Hands trimming a new leather sole with a knife, the shoe upside down on a blue last" width="1400" height="2098" loading="lazy">
 
-      <div class="an-shoe">
-        <svg viewBox="40 0 760 440" role="img" aria-label="Side view of a shoe whose layers separate: upper, welt, midsole, sole and heel">
-          <g class="ly" data-o="-92">
-            <path class="f-upper" d="M70 238L67 192C64 160 70 136 86 122C116 116 152 124 180 132C202 138 216 136 228 128L262 106C270 101 282 104 286 112L332 150C384 168 444 176 504 186C562 196 600 212 604 232L602 238Z"/>
-            <path class="f-lining" d="M90 128C118 124 150 130 176 138C198 144 214 142 226 134L240 125C214 132 186 130 160 124C134 118 108 118 90 128Z"/>
-            <path class="d" d="M86 122C132 150 152 196 152 238M304 134C284 176 274 208 272 238M522 190C506 206 504 224 512 238"/>
-            <path class="d lace" d="M244 124L284 142M256 116L296 134M268 108L308 126"/>
-            <path class="stitch" d="M82 228H592"/>
-          </g>
-          <g class="ly" data-o="-40"><rect class="f-welt" x="66" y="238" width="540" height="10" rx="5"/><path class="stitch lt" d="M74 243H598"/></g>
-          <g class="ly" data-o="0"><rect class="f-mid" x="62" y="250" width="548" height="12" rx="4"/></g>
-          <g class="ly" data-o="38"><path class="f-sole" d="M62 264H608c8 0 10 6 6 12l-6 8H352c-60 0-110-8-176-8H62Z"/><path class="stitch lt" d="M360 271H598"/></g>
-          <g class="ly" data-o="84"><path class="f-heel" d="M62 278H186v40H62Z"/><path class="d hl" d="M62 288h124M62 298h124M62 308h124"/><rect class="f-top" x="62" y="312" width="124" height="8" rx="2"/></g>
-          <g class="lbls">
-            <g class="lbl" data-o="-92"><path d="M560 210H660"/><circle cx="560" cy="210" r="4"/><text x="672" y="216">Upper</text></g>
-            <g class="lbl" data-o="-40"><path d="M606 243H660"/><circle cx="606" cy="243" r="4"/><text x="672" y="249">Welt</text></g>
-            <g class="lbl" data-o="0"><path d="M610 256H660"/><circle cx="610" cy="256" r="4"/><text x="672" y="262">Midsole</text></g>
-            <g class="lbl" data-o="38"><path d="M612 272H660"/><circle cx="612" cy="272" r="4"/><text x="672" y="278">Sole</text></g>
-            <g class="lbl" data-o="84"><path d="M186 300H660"/><circle cx="186" cy="300" r="4"/><text x="672" y="306">Heel</text></g>
-          </g>
-          <path class="ground" d="M30 322H790"/>
-        </svg>
-      </div>
-
-      <div class="an-photos">
-        <button class="ap zoomable" data-full="img/worn.jpg" aria-label="Enlarge photo: worn brown leather shoes, toes scuffed"><img src="img/worn.jpg" alt="" width="1100" height="558" loading="lazy"></button>
-        <button class="ap zoomable" data-full="img/workshop.jpg" aria-label="Enlarge photo: a brogue on the workbench beside grinding wheels"><img src="img/workshop.jpg" alt="" width="1100" height="825" loading="lazy"></button>
-        <button class="ap zoomable" data-full="img/care.jpg" aria-label="Enlarge photo: wooden shoe trees and a horsehair brush"><img src="img/care.jpg" alt="" width="700" height="1067" loading="lazy"></button>
-        <button class="ap zoomable" data-full="img/boots.jpg" aria-label="Enlarge photo: polished tan brogue boots"><img src="img/boots.jpg" alt="" width="1100" height="857" loading="lazy"></button>
-      </div>
+  <section id="dropping-off" class="wrap drop">
+    <div>
+      <h2>Dropping off</h2>
+      <p>You don’t need an appointment. Bring the pair, both of them even if only one is broken, because heels and soles have to match in height.</p>
+      <p>We look at them with you, write the work and the price on a ticket, and keep the shoes. You get a text when they are done. Payment is when you collect, by card or cash.</p>
+      <p>If you need them for a certain day, say so when you hand them over. A heel can sometimes be done the next morning. A sole can’t, because the glue and the leather need their time.</p>
+    </div>
+    <div>
+      <h2>What we can’t repair</h2>
+      <ul>
+        <li>Running shoes and trainers with a moulded foam sole</li>
+        <li>Leather that has cracked right through across the toes</li>
+        <li>Patent leather once the shine has started to peel</li>
+        <li>Rubber boots and waders</li>
+      </ul>
+      <p>We will also tell you if the repair costs more than the shoes are worth.</p>
     </div>
   </section>
 
-  <!-- SERVICES LEDGER -->
-  <section class="ledger" id="ledger">
-    <div class="sec-head">
-      <p class="eyebrow">The bench book</p>
-      <h2 class="lines"><span><span>What comes</span></span><span><span>across <em>the bench.</em></span></span></h2>
-      <p class="note">Sample services and “from” prices for this demo.</p>
-    </div>
-    <ol class="rows">
-      <li class="row reveal">
-        <span class="r-no mono">01</span>
-        <button class="r-img zoomable" data-full="img/boots.jpg" aria-label="Enlarge photo: brogue boots"><img src="img/boots.jpg" alt="" width="1100" height="857" loading="lazy"></button>
-        <span class="r-body"><span class="h3">Boots</span><span class="p">Full resoles on welted boots, new heels, zips and pull-tabs re-stitched.</span></span>
-        <span class="r-price"><small>from</small>$35</span>
-      </li>
-      <li class="row reveal">
-        <span class="r-no mono">02</span>
-        <button class="r-img zoomable" data-full="img/workshop.jpg" aria-label="Enlarge photo: a two-tone dress shoe in the workshop"><img src="img/workshop.jpg" alt="" width="1100" height="825" loading="lazy"></button>
-        <span class="r-body"><span class="h3">Dress shoes</span><span class="p">Leather or rubber soles, heel top-pieces, toe taps, edge dressing.</span></span>
-        <span class="r-price"><small>from</small>$30</span>
-      </li>
-      <li class="row reveal">
-        <span class="r-no mono">03</span>
-        <button class="r-img zoomable" data-full="img/sneaker.jpg" aria-label="Enlarge photo: white sneakers being scrubbed with foam"><img src="img/sneaker.jpg" alt="" width="900" height="1067" loading="lazy"></button>
-        <span class="r-body"><span class="h3">Sneakers</span><span class="p">Deep cleans, sole swaps on stitched cupsoles, colour touch-ups.</span></span>
-        <span class="r-price"><small>from</small>$20</span>
-      </li>
-      <li class="row reveal">
-        <span class="r-no mono">04</span>
-        <button class="r-img zoomable" data-full="img/bag.jpg" aria-label="Enlarge photo: a leather bag and belt on a dark table"><img src="img/bag.jpg" alt="" width="1100" height="522" loading="lazy"></button>
-        <span class="r-body"><span class="h3">Bags &amp; small leather</span><span class="p">Handles and straps re-stitched, scuffs filled, faded colour brought back.</span></span>
-        <span class="r-price"><small>from</small>$30</span>
-      </li>
-    </ol>
-  </section>
-
-  <!-- ESTIMATE (interactive) -->
-  <section class="estimate" id="estimate">
-    <div class="sec-head">
-      <p class="eyebrow">Repair estimate</p>
-      <h2 class="lines"><span><span>What does it</span></span><span><span><em>need?</em></span></span></h2>
-      <p class="note">Pick the item and the job. Sample turnaround and prices for this demo; the real number comes after we see it.</p>
-    </div>
-    <div class="est">
-      <div class="est-pick">
-        <fieldset>
-          <legend><span class="mono">1</span> The item</legend>
-          <div class="chips items" id="est-item">
-            <button type="button" class="chip" aria-pressed="true" data-v="boots">Boots</button>
-            <button type="button" class="chip" aria-pressed="false" data-v="dress">Dress shoes</button>
-            <button type="button" class="chip" aria-pressed="false" data-v="sneakers">Sneakers</button>
-            <button type="button" class="chip" aria-pressed="false" data-v="bag">Bag</button>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend><span class="mono">2</span> The job</legend>
-          <div class="chips jobs" id="est-job">
-            <button type="button" class="chip" aria-pressed="true" data-v="resole">Resole</button>
-            <button type="button" class="chip" aria-pressed="false" data-v="heels">Heels</button>
-            <button type="button" class="chip" aria-pressed="false" data-v="stitch">Stitching</button>
-            <button type="button" class="chip" aria-pressed="false" data-v="clean">Deep clean</button>
-            <button type="button" class="chip" aria-pressed="false" data-v="colour">Colour restore</button>
-          </div>
-          <p class="est-hint" id="est-hint"></p>
-        </fieldset>
-      </div>
-      <div class="est-out" aria-live="polite">
-        <div class="tk-top">
-          <span class="mono">Repair ticket · sample</span>
-          <span class="mono" id="est-what">Boots — resole</span>
-        </div>
-        <div class="tk-nums">
-          <p><small>Turnaround</small><span class="big" id="est-days">10–12</span><span class="unit">working days</span></p>
-          <p><small>Sample price</small><span class="big" id="est-price">$120–170</span><span class="unit" id="est-ready">&nbsp;</span></p>
-        </div>
-        <div class="tk-note">
-          <small>What we do</small>
-          <p id="est-note"></p>
-        </div>
-      </div>
+  <section class="when">
+    <img src="img/worn.jpg" alt="Two brown leather shoes from above, dark and scuffed at the toes" width="1100" height="558" loading="lazy">
+    <div>
+      <h2>When to bring them in</h2>
+      <dl>
+        <dt>Heels</dt><dd>When the rubber is nearly gone and before you are walking on the leather above it. Leave it longer and the price goes from $35 to $55.</dd>
+        <dt>Soles</dt><dd>Press the middle of the sole with your thumb. If it gives, it is time. If there is already a hole, stop wearing them in the rain.</dd>
+        <dt>Dry leather</dt><dd>As soon as you see fine lines where the shoe bends. Conditioner sorts those out, but it does nothing for a crack.</dd>
+      </dl>
     </div>
   </section>
 
-  <section class="reviews">
-    <p class="eyebrow">Reviews</p>
-    <div class="review-slot reveal">
-      <p>Your real Google reviews can appear here.</p>
-      <small>This demo shows no reviews, because the workshop isn’t real.</small>
-    </div>
-  </section>
-
-  <section class="visit" id="visit">
-    <div class="sec-head">
-      <p class="eyebrow">Visit the bench</p>
-      <h2 class="lines"><span><span>Bring them in.</span></span><span><span><em>No appointment.</em></span></span></h2>
-    </div>
-    <div class="visit-grid">
-      <div class="reveal">
-        <p class="open-now" id="open-now"><i></i><span>Checking…</span></p>
-        <dl class="hours">
-          <div data-d="2,3,4,5"><dt>Tue – Fri</dt><dd>9:00 – 18:00</dd></div>
-          <div data-d="6"><dt>Saturday</dt><dd>10:00 – 15:00</dd></div>
-          <div data-d="0,1"><dt>Sun – Mon</dt><dd>Closed</dd></div>
-        </dl>
-      </div>
-      <div class="address reveal">
-        <p class="addr">7 Cobbler’s Row<br>Example Town <span class="tag">concept address</span></p>
-        <p>Drop off any time we’re open. We look the item over with you, write a ticket and message you when it’s ready.</p>
-        <a class="btn mag" href="#estimate">Get an estimate</a>
-      </div>
-    </div>
-  </section>
+  <div class="wrap last">
+    <section id="bags">
+      <img src="img/bag.jpg" alt="A brown leather bag with a dark strap, next to a rolled belt" width="1100" height="522" loading="lazy">
+      <h2>Bags and belts</h2>
+      <table>
+        <tr><th scope="row">Handle or strap restitched</th><td>$30 to 80</td><td>4 to 6 days</td></tr>
+        <tr><th scope="row">Worn corners filled and coloured</th><td>$40 to 70</td><td>5 to 7 days</td></tr>
+        <tr><th scope="row">Whole bag cleaned</th><td>$40 to 60</td><td>3 to 4 days</td></tr>
+        <tr><th scope="row">Whole bag recoloured</th><td>$80 to 140</td><td>7 to 10 days</td></tr>
+        <tr><th scope="row">Belt shortened</th><td>$12</td><td>while you wait</td></tr>
+        <tr><th scope="row">Extra belt holes</th><td>$4</td><td>while you wait</td></tr>
+        <tr><th scope="row">New buckle</th><td>$15 to 25</td><td>while you wait</td></tr>
+      </table>
+    </section>
+    <section id="hours">
+      <h2>Opening hours</h2>
+      <table>
+        <tr><th scope="row">Tuesday to Friday</th><td>9:00 to 18:00</td></tr>
+        <tr><th scope="row">Saturday</th><td>10:00 to 15:00</td></tr>
+        <tr><th scope="row">Sunday, Monday</th><td>closed</td></tr>
+      </table>
+      <p>7 Cobbler’s Row, Example Town (made-up address). The machines are loud, so if nobody looks up, ring the bell on the counter.</p>
+      <img src="img/sneaker.jpg" alt="White leather trainers being scrubbed with a brush and foam" width="900" height="1067" loading="lazy">
+    </section>
+  </div>
 </main>
 
-<footer class="foot">
-  <p class="foot-brand">Last <i>&amp;</i> Sole</p>
-  <p><strong>Concept demo — not a real business.</strong> Name, address, hours, services and prices are sample content.</p>
-  <p>Photos from <a href="https://unsplash.com">Unsplash</a> (see CREDITS.txt). Website by <a href="https://heipisinging.com/shop">heipisinging.com</a>.</p>
+<footer class="wrap">
+  <p><strong>Last &amp; Sole is a concept demo, not a real business.</strong> The name, address, hours, services and prices are sample content. Photos are from <a href="https://unsplash.com">Unsplash</a>, credited in CREDITS.txt. Website by <a href="https://heipisinging.com/shop">heipisinging.com</a>.</p>
 </footer>
-
-<dialog class="lightbox" id="lightbox" aria-label="Enlarged photo">
-  <img alt="" id="lb-img">
-  <button class="lb-close" type="button" aria-label="Close">×</button>
-</dialog>
-
-<script src="lenis.min.js" defer></script>
-<script src="smooth.js" defer></script>
-<script src="motion.js" defer></script>
-<script src="estimate.js" defer></script>
-<script src="perf.js" defer></script>
+<script src="repairs.js?v=2"></script>
 </body>
 </html>

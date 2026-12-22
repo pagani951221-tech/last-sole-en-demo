@@ -1,4 +1,4 @@
-Last & Sole — concept demo (fictional business)
+Last & Sole, concept demo (fictional business)
 
 Photos: Unsplash License (free for commercial use, no attribution required; credited anyway)
 https://unsplash.com/license
@@ -13,5 +13,7 @@ care.jpg      / @ervan_me         / https://unsplash.com/photos/Z0KXvonqYZc
 bag.jpg       / @_marcinkempa_    / https://unsplash.com/photos/cjUxiJoVzc0
 worn.jpg      / @_marcinkempa_    / https://unsplash.com/photos/cjUxiJoVzc0
 
-Fonts: Zilla Slab, IBM Plex Sans, IBM Plex Mono (SIL Open Font License, via Google Fonts)
-Scripts: Lenis 1.3.32 (MIT)
+boots-grey.jpg is boots.jpg with the olive studio backdrop colour-graded to grey. The boots are unchanged.
+workshop.jpg and care.jpg are not used on the page.
+
+Fonts: Barlow, Barlow Semi Condensed (SIL Open Font License, via Google Fonts)
