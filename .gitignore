@@ -1,1 +1,3 @@
 shots/
+src/_*.npz
+src/old/

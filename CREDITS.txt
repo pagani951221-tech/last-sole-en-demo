@@ -6,6 +6,12 @@ Downloaded 2026-12-21. All are free (non-Unsplash+) photos. No AI-generated imag
 Some are cropped to leave out brand marks.
 
 hero.jpg      / @ra_oul           / https://unsplash.com/photos/2JtF6pYAOOI
+
+The boot and the brush are 3D models made for this page (src/boot5.py, src/bake5.py, src/scene.js). The other pictures of the boot are stills of that model.
+three.js: MIT License.
+
+Not used on the page any more:
+light.webp    / Poly Haven (CC0)
 workshop.jpg  / @unsubtlewoods    / https://unsplash.com/photos/1X4R96Zu0SU
 boots.jpg     / @noahsmith        / https://unsplash.com/photos/R4xOiCIeOUs
 sneaker.jpg   / @luonglehuy       / https://unsplash.com/photos/DqHhn-N2Nt0
