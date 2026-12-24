@@ -202,6 +202,8 @@ if(RM)document.documentElement.classList.add('no3d');else boot(async()=>{
   await Promise.all([sc,ms,fs].map(x=>R.compileAsync(x,mc).catch(()=>0)));
   S=rig({cv,sec,R,scene:sc,keys:K,fov:28,li:caps,early:.03,hold:.36,tail:.5,par:[.10,.05],speed:7,ref:0,near:2,far:400,update(p,{t,dt,seg,S,cam}){
     const[h,s,c,nh,ns,sw,col,gr]=p;let go=false;
+    // wide screens: no words where the sole and the heel are just passing
+    caps[1].classList.toggle('late',!S.port&&S.f>1.46);caps[2].classList.toggle('late',!S.port&&S.f<(S.W<S.H*1.5?1.88:1.81));
     U.apart.value=c;U.sepH.value=h;U.sepS.value=s;U.heel.value=ss(.25,.9,nh);U.sole.value=ss(.25,.9,ns);U.wipe.value=col*1.12;
     const held=max(sw,1-ss(.5,1.15,S.f)),key=[h,s,c,nh,ns,sw,col,S.port,held].map(v=>v.toFixed(4)).join();
     if(key!=lastP){lastP=key;const e=(g,x,y,z=0)=>G[g].position.set(x,y,z);
