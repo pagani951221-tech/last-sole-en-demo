@@ -1,0 +1,51 @@
+/* photo version, shared. --n = number of pictures less one; --bh = height of the panel at the bottom, 0px = words lie on the picture */
+.photo .pv{position:relative;overflow:clip;padding:0;margin:0;height:calc(100vh + var(--n)*64vh);height:calc(100svh + var(--n)*64svh);display:flex;flex-direction:column}
+/* 60px more than the screen: no gap when the phone hides its address bar; the margin keeps it in place at the last picture */
+.pw{position:sticky;top:0;flex:none;margin-bottom:-60px;height:calc(100vh - var(--bh,0px) + 60px);height:calc(100svh - var(--bh,0px) + 60px);overflow:clip;container-type:size;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.photo .skip{position:absolute;left:-999px}.photo .skip:focus{left:8px;top:8px;z-index:30;padding:12px 16px;background:#fff;color:#111}
+.ps{position:absolute;inset:0;overflow:hidden;visibility:hidden;isolation:isolate;background:var(--w,#999)}.ps.on{visibility:visible}
+.ps img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;color:transparent;-webkit-user-drag:none}
+.cut{pointer-events:none}
+/* words: place and size in cqw/cqh, the m ones for phones; --b counts from the visible lower edge */
+.pt{position:absolute;margin:0;color:var(--k,#fff);white-space:nowrap;left:var(--x,auto);right:var(--r,auto);top:var(--y,auto);bottom:calc(var(--b,auto) + 60px);font-size:var(--s)}.pt span{display:block}
+.fx{position:absolute;inset:0;z-index:3;pointer-events:none}.fx .fxl{position:absolute;overflow:hidden;will-change:transform}.fx .fxh{position:absolute;inset:0;will-change:transform}
+.pb{position:sticky;bottom:0;z-index:5;margin-top:auto;height:var(--bh,0px)}
+.py>*{position:absolute;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}.py>.on{opacity:1;visibility:visible;transition:opacity .45s .3s}
+.pn{display:flex}.pn button{min-width:44px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+/* the strip that leads to the other version */
+.ver{display:flex;align-items:center;gap:2px;height:44px;border-radius:0;padding:0 var(--vg,20px);background:var(--vb,#fff);color:var(--vk,#222);font-size:15px;line-height:1}
+/* many sites hide their nav links on phones; this strip must stay */
+.photo nav.ver a{display:inline-flex}.ver span{margin-right:auto}.ver a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:inherit;text-decoration:none}.ver a:last-child{margin-right:-10px}.ver a[aria-current]{font-weight:var(--vw,600);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}.ver a:hover{text-decoration:underline;text-underline-offset:7px}
+@media(max-aspect-ratio:1/1){.photo .pv{height:calc(100vh + var(--n)*70vh);height:calc(100svh + var(--n)*70svh)}.pt{left:var(--mx,auto);right:var(--mr,auto);top:var(--my,auto);bottom:calc(var(--mb,auto) + 60px);font-size:var(--ms)}}
+/* tablets held upright, and phones held sideways: the same words, smaller */
+@media(max-aspect-ratio:1/1) and (min-width:600px){.pt{font-size:calc(var(--ms)*.76)}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.pt{font-size:calc(var(--s)*.68)}.ps:first-child .pt{top:max(var(--y),68px)}}
+
+/* ── Last & Sole: photos */
+body{--vb:var(--light);--vk:var(--ink);--vg:var(--pad)}
+.photo header{position:absolute;top:44px;color:var(--hk)}.photo .brand small{color:inherit}
+.pv{--lea:url(ph/leather.webp)}
+.pt{font-family:"Barlow Semi Condensed",Arial,sans-serif;font-weight:600;letter-spacing:-.045em;line-height:.84}
+.sh::after{content:"";position:absolute;inset:0;background:linear-gradient(52deg,rgba(20,14,10,.84),rgba(20,14,10,.36) 44%,transparent 66%);pointer-events:none}
+.ps .pt{z-index:1}.ps .cut img{z-index:2}
+/* the words are on the shop's ticket; its stubs are the buttons */
+.tick{position:absolute;right:3vw;bottom:5svh;width:min(440px,34vw);color:var(--ink);filter:drop-shadow(0 12px 22px rgba(20,14,10,.34))}
+.tick .py{position:relative;height:172px;background:radial-gradient(circle at 0 100%,transparent 9px,#F3E8CF 9.6px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 100%,transparent 9px,#F3E8CF 9.6px) 100% 0/51% 100% no-repeat}
+.tick .py>div{left:26px;right:22px;top:0;height:100%;display:grid;align-content:center;grid-template-columns:auto 1fr;gap:2px 16px;align-items:baseline}
+.tick b{font:600 2.5rem/1 "Barlow Semi Condensed",Arial,sans-serif;white-space:nowrap}.tick i{font-style:normal;font-size:1.15rem;white-space:nowrap}
+.tick p{grid-column:1/-1;margin:0;font-size:1.15rem;line-height:1.36}
+.stubs{height:62px;background:radial-gradient(circle at 0 0,transparent 9px,#F3E8CF 9.6px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 0,transparent 9px,#F3E8CF 9.6px) 100% 0/51% 100% no-repeat;position:relative}
+.stubs::before{content:"";position:absolute;left:14px;right:14px;top:-1px;border-top:2px dashed rgba(116,58,18,.5)}
+.stubs button{flex:1;font:600 1.5rem/1 "Barlow Semi Condensed",Arial,sans-serif;color:var(--brown);position:relative;transition:color .2s}
+.stubs button+button::before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;border-left:2px dotted rgba(116,58,18,.4)}
+.stubs button::after{content:"";position:absolute;z-index:-1;inset:7px 6px;background:var(--brown);transform:scale(0);transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.stubs [aria-pressed=true]{color:#fff}.stubs [aria-pressed=true]::after{transform:none}.stubs button{z-index:1}
+@media(hover:hover){.stubs button:not([aria-pressed=true]):hover{text-decoration:underline;text-underline-offset:5px}}
+@media(min-aspect-ratio:1/1){.i{display:inline!important}}
+.photo .last #hours img{height:auto}
+@media(max-aspect-ratio:1/1){
+  .sh::after{background:linear-gradient(rgba(20,14,10,.76),rgba(20,14,10,.38) 32%,transparent 56%)}
+  .tick{left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));width:auto}
+  .tick .py{height:118px}.tick .py>div{left:22px;right:18px}.tick b{font-size:2.1rem}.tick p{font-size:1.06rem;line-height:1.32}.stubs{height:56px}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.ps:first-child .pt{left:61cqw;top:70px;width:6.4em;font-size:44px;white-space:normal}.ps:not(:first-child) .pt{font-size:calc(var(--s)*.58)}.tick{width:330px;bottom:10px}.tick .py{height:112px}.tick b{font-size:1.8rem}.tick p{font-size:1rem;line-height:1.3}.stubs{height:50px}}

@@ -24,3 +24,13 @@ worn-light.webp is worn.jpg with the black background cut away and the shoes lig
 workshop.jpg is shown on phones only. care.jpg is not used on the page.
 
 Fonts: Barlow, Barlow Semi Condensed (SIL Open Font License, via Google Fonts)
+
+Photo version (s-photo.html), photographs in ph/: Unsplash, Unsplash License (https://unsplash.com/license), downloaded 2026-12-24
+worn   / @_marcinkempa_ / https://unsplash.com/photos/cjUxiJoVzc0
+boots  / @noahsmith     / https://unsplash.com/photos/R4xOiCIeOUs
+hero   / @ra_oul        / https://unsplash.com/photos/2JtF6pYAOOI
+stitch /                  https://unsplash.com/photos/X875kk9-rnU
+laces  /                  https://unsplash.com/photos/XWb9XxtMucY
+polish /                  https://unsplash.com/photos/_5Iw0kf1Rac
+care   / @ervan_me      / https://unsplash.com/photos/Z0KXvonqYZc
+They are cropped; plain backgrounds are widened, and some subjects are also used as a cut-out in front of the words. ph/leather.webp is put together from the leather in laces. No AI-generated images.
