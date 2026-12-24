@@ -200,10 +200,10 @@ if(RM)document.documentElement.classList.add('no3d');else boot(async()=>{
   // all graphics programs are made ready while the page stays free for the hand; the first frame then draws at once
   // spreading this and the uploads over single frames was tried: the pause fell from .64 to .24 s, but 7 of 79 starts then froze for 1.7 to 13.5 s on a busy computer, none of 64 this way
   await Promise.all([sc,ms,fs].map(x=>R.compileAsync(x,mc).catch(()=>0)));
-  S=rig({cv,sec,R,scene:sc,keys:K,fov:28,li:caps,early:.03,hold:.36,tail:.5,par:[.10,.05],speed:7,ref:0,near:2,far:400,update(p,{t,dt,seg,S,cam}){
+  S=rig({cv,sec,R,scene:sc,keys:K,fov:28,li:caps,early:.03,words:[.1,.85],hold:.36,tail:.5,par:[.10,.05],speed:7,ref:0,near:2,far:400,update(p,{t,dt,seg,S,cam}){
     const[h,s,c,nh,ns,sw,col,gr]=p;let go=false;
-    // wide screens: no words where the sole and the heel are just passing
-    caps[1].classList.toggle('late',!S.port&&S.f>1.46);caps[2].classList.toggle('late',!S.port&&S.f<(S.W<S.H*1.5?1.88:1.81));
+    // tablets: the words about the sole wait until the heel has passed them
+    caps[2].classList.toggle('late',!S.port&&S.W<S.H*1.5&&S.f<1.88);
     U.apart.value=c;U.sepH.value=h;U.sepS.value=s;U.heel.value=ss(.25,.9,nh);U.sole.value=ss(.25,.9,ns);U.wipe.value=col*1.12;
     const held=max(sw,1-ss(.5,1.15,S.f)),key=[h,s,c,nh,ns,sw,col,S.port,held].map(v=>v.toFixed(4)).join();
     if(key!=lastP){lastP=key;const e=(g,x,y,z=0)=>G[g].position.set(x,y,z);
