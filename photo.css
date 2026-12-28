@@ -39,10 +39,10 @@
    1 the next section comes up over the last picture with a curved top   2 walk into the opening of a wall until the photo behind it fills the screen   3 cards that stack on each other
    per site: --wall colour of the curve and of the wall's edge, --fl colour under the cards, --c/--w/--m card colour, words, mark, --cr corner */
 .photo .pv.up{height:calc(200vh + var(--n)*64vh);height:calc(200svh + var(--n)*64svh)}
-.wk,.sk{position:relative;z-index:6;background:var(--wall)}.photo .wk{padding:0}.sk{background:var(--fl)}
+/* the curve is wider than the screen: it has to be cut off here. On the body it does not count, phones then make the whole page wider and it slides sideways */
+.wk,.sk{position:relative;z-index:6;overflow-x:clip;background:var(--wall)}.photo .wk{padding:0}.sk{background:var(--fl)}
 .wk{margin-top:-100vh;margin-top:-100svh;view-timeline:--wk block}.sk{view-timeline:--sk block}
 .wka{position:absolute;left:-8%;right:-8%;bottom:calc(100% - 1px);height:34svh;border-radius:50% 50% 0 0/100% 100% 0 0;background:var(--wall);transform:scaleY(0);transform-origin:50% 100%;pointer-events:none}.sk .wka{height:13svh;background:var(--fl)}
-.photo:has(.wk){overflow-x:clip}
 /* 60px more than the screen, below it: no gap when the phone hides its address bar */
 .wkp{position:sticky;top:0;height:calc(100svh + 60px);overflow:clip;--bw:max(100vw,177.78svh);--ar:.5625;--cx:.5;--cy:.5}
 .wki{position:absolute;inset:-7%;transform-origin:calc(50% + (var(--ox) - var(--cx))*var(--bw)) calc(57svh + 4px + (var(--oy) - var(--cy))*var(--bw)*var(--ar))}.wki img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
