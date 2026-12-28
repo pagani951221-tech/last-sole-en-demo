@@ -102,7 +102,8 @@ const PV = {
     }
     busy = false;
   }
-  const span = () => show.offsetHeight - innerHeight, at = () => round(min(1, max(0, (scrollY - show.offsetTop) / span())) * N);
+  // with a wall after the pictures (.up) the last picture stays one screen longer, for the wall to come up over it
+  const span = () => show.offsetHeight - innerHeight * (show.classList.contains('up') ? 2 : 1), at = () => round(min(1, max(0, (scrollY - show.offsetTop) / span())) * N);
   // a button goes straight to its picture; the scroll position follows without playing the ones in between
   const jump = i => {
     hold = show.offsetTop + span() * i / N; clearTimeout(ht); ht = setTimeout(() => { hold = null; }, 1800);
@@ -124,6 +125,7 @@ const PV = {
   // the first time such layers are drawn costs a hitch: draw the middle of one change once, almost transparent, right after loading
   addEventListener('load', async () => {
     for (const s of SC) await ready(s);
+    $$('.wk img').forEach(i => { if (i.offsetParent) i.loading = 'eager'; });   // not the wall for the other orientation
     if (RM || busy || cur) return;
     const { box, A } = prep(SC[0], SC[1]);
     box.style.opacity = .004;
